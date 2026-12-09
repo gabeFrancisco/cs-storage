@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { MissingProduct } from '../../../../models/MissingProduct';
 import { MissingProductService } from '../../../services/missing-product.service';
 import { faCheck, faPen, faX } from '@fortawesome/free-solid-svg-icons';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-missing-products-table',
@@ -10,6 +11,8 @@ import { faCheck, faPen, faX } from '@fortawesome/free-solid-svg-icons';
   styleUrl: './missing-products-table.component.css'
 })
 export class MissingProductsTableComponent implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
+
   products: MissingProduct[] = [];
   loading = true;
 
@@ -20,7 +23,10 @@ export class MissingProductsTableComponent implements OnInit {
 
   ngOnInit(): void {
     this.missingProductService.triggerUpdate();
-    this.missingProductService.refreshList$.subscribe(() => {
+    // End the service event subscription when this view is destroyed.
+    this.missingProductService.refreshList$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
       this.fetchList();
     })
   }

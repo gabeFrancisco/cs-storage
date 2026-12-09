@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { ServiceOrder } from '../../../../models/ServiceOrder';
 import { ServiceOrderService } from '../../../services/service-order.service';
 import { Router } from '@angular/router';
 import { faPen, faX } from '@fortawesome/free-solid-svg-icons';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-service-order-table',
@@ -11,6 +12,8 @@ import { faPen, faX } from '@fortawesome/free-solid-svg-icons';
   styleUrl: './service-order-table.component.css'
 })
 export class ServiceOrderTableComponent implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
+
   faPen = faPen
   faX = faX;
 
@@ -22,7 +25,10 @@ export class ServiceOrderTableComponent implements OnInit {
 
   ngOnInit(): void {
     this.serviceOrderService.triggerUpdate();
-    this.serviceOrderService.refreshList$.subscribe(() => {
+    // Release the service event listener when navigating away from this table.
+    this.serviceOrderService.refreshList$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
       this.fetchList();
     })
   }

@@ -117,7 +117,10 @@ export class DebtPostModalComponent implements OnInit, OnDestroy {
   }
 
   private watchModalState() {
-    this.debtService.debtModalState$.subscribe((value) => {
+    // The shared modal state outlives this component; release its observer on destroy.
+    this.debtService.debtModalState$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((value) => {
       this.show = value as boolean
     })
   }

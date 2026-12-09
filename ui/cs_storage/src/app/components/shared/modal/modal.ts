@@ -18,9 +18,4 @@ export class Modal {
     this.closed.emit();
   }
 
-  onBackdropClick(event: MouseEvent) {
-    if ((event.target as HTMLElement).classList.contains('modal-backdrop')) {
-      this.close();
-    }
-  }
 }

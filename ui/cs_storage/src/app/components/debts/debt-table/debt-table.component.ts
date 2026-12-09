@@ -1,8 +1,8 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { Debt } from '../../../../models/Debt';
 import { DebtService } from '../../../services/debt.service';
-import { Subscription } from 'rxjs';
 import { faPen, faX } from '@fortawesome/free-solid-svg-icons';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-debt-table',
@@ -11,6 +11,8 @@ import { faPen, faX } from '@fortawesome/free-solid-svg-icons';
   styleUrl: './debt-table.component.css'
 })
 export class DebtTableComponent implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
+
   faPen = faPen
   faX = faX;
 
@@ -23,7 +25,10 @@ export class DebtTableComponent implements OnInit {
   }
   ngOnInit(): void {
     this.debtService.triggerUpdate();
-    this.debtService.refreshList$.subscribe(() => {
+    // Prevent the service event stream from retaining a destroyed table.
+    this.debtService.refreshList$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
       this.fetchList();
     })
   }

@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { Product } from '../../../../models/Product';
 import { ProductService } from '../../../services/product.service';
 import { ProductType } from '../../../../models/enums/ProductType';
 import { FormControl } from '@angular/forms';
 import { combineLatest, debounceTime, distinctUntilChanged, map, startWith } from 'rxjs';
 import { faPen, faX } from '@fortawesome/free-solid-svg-icons';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-products-table',
@@ -13,6 +14,8 @@ import { faPen, faX } from '@fortawesome/free-solid-svg-icons';
   styleUrl: './products-table.component.css',
 })
 export class ProductsTableComponent implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
+
   faPen = faPen
   faX = faX;
 
@@ -29,7 +32,10 @@ export class ProductsTableComponent implements OnInit {
 
   ngOnInit(): void {
     this.productService.triggerUpdate();
-    this.productService.refreshList$.subscribe(() => this.fetchList())
+    // Bound refresh events to the table lifetime.
+    this.productService.refreshList$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.fetchList())
 
     combineLatest([
       this.productService.getProducts(),
@@ -39,6 +45,8 @@ export class ProductsTableComponent implements OnInit {
         distinctUntilChanged()
       )
     ]).pipe(
+      // valueChanges is a long-lived stream and must stop with the view.
+      takeUntilDestroyed(this.destroyRef),
       map(([products, term]) => {
         const searchTerm = (term ?? '').toLowerCase();
 

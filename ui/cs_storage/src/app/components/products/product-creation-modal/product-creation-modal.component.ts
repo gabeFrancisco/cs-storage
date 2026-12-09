@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ProductService } from '../../../services/product.service';
 import { CategoryService } from '../../../services/category.service';
 import { Category } from '../../../../models/Category';
 import { Product } from '../../../../models/Product';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-product-creation-modal',
@@ -12,6 +13,8 @@ import { Product } from '../../../../models/Product';
   styleUrl: './product-creation-modal.component.css',
 })
 export class ProductCreationModalComponent implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
+
   show = false;
   categories: Category[] = [];
 
@@ -20,7 +23,10 @@ export class ProductCreationModalComponent implements OnInit {
 
 
   constructor(private productService: ProductService, private categoryService: CategoryService){
-    this.productService.productPostModalState$.subscribe((value) => {
+    // Stop observing shared modal state when this component is destroyed.
+    this.productService.productPostModalState$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((value) => {
       this.show = value
     })
 
@@ -38,7 +44,10 @@ export class ProductCreationModalComponent implements OnInit {
 
   ngOnInit(): void {
     this.categoryService.triggerUpdate();
-    this.categoryService.refreshList$.subscribe(() => this.fetchCategories()).unsubscribe();
+    // Keep categories in sync after each refresh without leaking this listener.
+    this.categoryService.refreshList$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.fetchCategories());
   }
 
   fetchCategories(){

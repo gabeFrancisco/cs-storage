@@ -49,6 +49,23 @@ tbody {
     @apply border border-slate-300 rounded-sm bg-white
   }
 
+  /* Shared table primitives keep repeated data views visually consistent. */
+  .table-panel {
+    @apply w-full border card;
+  }
+
+  .data-table {
+    @apply table-fixed text-sm text-left;
+  }
+
+  .data-table-head {
+    @apply text-sm bg-gray-50;
+  }
+
+  .table-loading {
+    @apply text-center text-gray-500 text-lg;
+  }
+
   tr {
     @apply text-slate-800
   }
@@ -58,23 +75,23 @@ tbody {
   }
 
   .btn-primary {
-    @apply px-2 text-sm text-white rounded-sm border border-blue-600 bg-blue-500 hover:bg-blue-600;
+    @apply px-2 text-sm text-white rounded-sm bg-blue-500 hover:bg-blue-600;
   }
 
   .btn-green {
-    @apply px-2 text-sm text-white rounded-sm border border-emerald-600 bg-emerald-500 hover:bg-emerald-600;
+    @apply px-2 text-sm text-white rounded-sm bg-emerald-500 hover:bg-emerald-600;
   }
 
   .btn-yellow {
-    @apply px-2 text-sm text-white rounded-sm border border-yellow-600 bg-yellow-500 hover:bg-yellow-600;
+    @apply px-2 text-sm text-white rounded-sm bg-yellow-500 hover:bg-yellow-600;
   }
 
   .btn-red {
-    @apply px-2 text-sm text-white rounded-sm border border-red-600 bg-red-500 hover:bg-red-600;
+    @apply px-2 text-sm text-white rounded-sm bg-red-500 hover:bg-red-600;
   }
 
   .btn-orange {
-    @apply px-2 text-sm text-white rounded-sm border border-orange-600 bg-orange-500 hover:bg-orange-600;
+    @apply px-2 text-sm text-white rounded-sm bg-orange-500 hover:bg-orange-600;
   }
 
   .btn-primary-i {
@@ -102,19 +119,19 @@ tbody {
   }
 
   .data-blue {
-    @apply transition ease-in-out shadow rounded border-2 border-blue-500 text-blue-500 bg-blue-50 hover:-translate-y-1
+    @apply transition ease-in-out shadow rounded text-blue-500 bg-blue-50 hover:-translate-y-1
   }
 
   .data-green {
-    @apply transition ease-in-out shadow rounded border-2 border-green-500 text-green-500 bg-green-50 hover:-translate-y-1
+    @apply transition ease-in-out shadow rounded text-green-500 bg-green-50 hover:-translate-y-1
   }
 
   .data-yellow {
-    @apply transition ease-in-out shadow rounded border-2 border-yellow-500 text-yellow-500 bg-yellow-50 hover:-translate-y-1
+    @apply transition ease-in-out shadow rounded text-yellow-500 bg-yellow-50 hover:-translate-y-1
   }
 
   .data-red {
-    @apply transition ease-in-out shadow rounded border-2 border-red-500 text-red-500 bg-red-50 hover:-translate-y-1
+    @apply transition ease-in-out shadow rounded text-red-500 bg-red-50 hover:-translate-y-1
   }
 
   .form-section {

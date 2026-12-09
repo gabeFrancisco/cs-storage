@@ -1,8 +1,10 @@
 import { ServiceOrder } from './../../../models/ServiceOrder';
-import { Component, OnInit } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ServiceOrderService } from '../../services/service-order.service';
 import { ActivatedRoute, Router } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { of, switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-service-order-update',
@@ -11,6 +13,7 @@ import { ActivatedRoute, Router } from '@angular/router';
   styleUrl: './service-order-update.component.css'
 })
 export class ServiceOrderUpdateComponent implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
 
   serviceOrderForm!: FormGroup;
   edit: boolean = false;
@@ -22,15 +25,6 @@ export class ServiceOrderUpdateComponent implements OnInit {
     private router: Router,
     private route: ActivatedRoute
   ) {
-    this.serviceOrderService.edit$.subscribe(value => {
-      this.edit = value
-      if(value){
-        this.serviceOrderForm.enable()
-      }
-      else{
-        this.serviceOrderForm.disable();
-      }
-    })
     this.serviceOrderForm = new FormGroup({
       hasAddress: new FormControl(false),
       id: new FormControl(0),
@@ -50,40 +44,60 @@ export class ServiceOrderUpdateComponent implements OnInit {
     })
   }
   ngOnInit(): void {
-    this.route.queryParamMap.subscribe(params => {
-      this.serviceOrderService.getCachedServiceOrderById(parseInt(params.get('id')!))?.subscribe(value => {
-        // const ServiceOrder: ServiceOrder = {
-        //   id: value!.id,
-        //   title: value!.title,
-        //   description: value!.description,
-        //   priority: value!.priority,
-        //   service_date: value!.service_date,
-        //   customer: {
-        //     name: value!.customer.name,
-        //     phone: value!.customer.phone
-        //   }
-        // }
-        if (value!.address) {
+    // Wait until the form exists and release this shared edit-state subscription with the page.
+    this.serviceOrderService.edit$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(value => {
+        this.edit = value;
+        if (value) {
+          this.serviceOrderForm.enable();
+        } else {
+          this.serviceOrderForm.disable();
+        }
+      });
+
+    // Cancel stale lookups on route changes and when the page is destroyed.
+    this.route.queryParamMap
+      .pipe(
+        switchMap(params => {
+          const idValue = params.get('id');
+          const id = Number(idValue);
+
+          if (!idValue || !Number.isInteger(id)) {
+            return of(undefined);
+          }
+
+          return this.serviceOrderService.getServiceOrders().pipe(
+            switchMap(() => this.serviceOrderService.getCachedServiceOrderById(id))
+          );
+        }),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe(value => {
+        if (!value) {
+          return;
+        }
+
+        if (value.address) {
           this.serviceOrderForm.controls['hasAddress'].setValue(true)
         }
         this.serviceOrderForm.patchValue({
-          id: value!.id,
-          title: value!.title,
-          description: value!.description,
-          priority: value!.priority,
-          service_date: value!.service_date,
-          value: value!.value,
-          customer_name: value!.customer.name,
-          customer_phone: value!.customer.phone,
-          road: value!.address?.road,
-          number: value!.address?.number,
-          complement: value!.address?.complement,
-          neighborhood: value!.address?.neighborhood,
-          city: value!.address?.city,
-          state: value!.address?.state
+          id: value.id,
+          title: value.title,
+          description: value.description,
+          priority: value.priority,
+          service_date: value.service_date,
+          value: value.value,
+          customer_name: value.customer.name,
+          customer_phone: value.customer.phone,
+          road: value.address?.road,
+          number: value.address?.number,
+          complement: value.address?.complement,
+          neighborhood: value.address?.neighborhood,
+          city: value.address?.city,
+          state: value.address?.state
         })
       })
-    })
   }
 
   cancel(){

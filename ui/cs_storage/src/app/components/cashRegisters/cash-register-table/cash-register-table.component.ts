@@ -1,9 +1,10 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { CashRegisterService } from '../../../services/cash-register.service';
 import { CashRegister } from '../../../../models/CashRegister';
 import { PaymentTypeDictionary } from '../../../../utils/paymentTypesDictionary';
 import { FormControl } from '@angular/forms';
 import { faPen, faX } from '@fortawesome/free-solid-svg-icons';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-cash-register-table',
@@ -12,6 +13,7 @@ import { faPen, faX } from '@fortawesome/free-solid-svg-icons';
   styleUrl: './cash-register-table.component.css'
 })
 export class CashRegisterTableComponent implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
 
   faPen = faPen
   faX = faX;
@@ -29,7 +31,10 @@ export class CashRegisterTableComponent implements OnInit {
     this.date = new FormControl(new Intl.DateTimeFormat('sv-SE').format(new Date()))
 
     this.cashService.triggerUpdate();
-    this.cashService.refreshList$.subscribe(() => {
+    // Bound the long-lived refresh stream to this component's lifetime.
+    this.cashService.refreshList$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
       this.fetchList();
     })
 

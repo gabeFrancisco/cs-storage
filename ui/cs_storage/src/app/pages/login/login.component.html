@@ -1,52 +1,88 @@
-<section class="flex flex-col items-center h-screen">
-  <div class="mt-20 mb-20 flex flex-row items-center">
-    <img src="logo.ico" alt="Logo" class="w-16 mr-5 rounded" />
-    <h1 class="text-4xl text-gray-600">Gerência Chaveiro Sul</h1>
-  </div>
-  <div class="border rounded shadow px-5 py-7">
-    <form
-      [formGroup]="loginForm"
-      #formDir="ngForm"
-      (submit)="submit()"
-      class="flex flex-col"
-    >
-      <div class="flex items-baseline">
-        <label class="w-16 text-sm text-right mr-2" for="description"
-          >Email</label
-        >
-        <div class="flex flex-col">
+<main class="login-page">
+  <section class="login-panel" aria-labelledby="login-title">
+    <div class="login-content">
+      <a class="mobile-brand" href="/" aria-label="Gerência Chaveiro Sul">
+        <img src="logo.ico" alt="" />
+        <span>Chaveiro Sul</span>
+      </a>
+
+      <div class="login-heading">
+        <span class="eyebrow">Acesso ao sistema</span>
+        <h1 id="login-title">Boas-vindas</h1>
+        <p>Entre com seus dados para continuar.</p>
+      </div>
+
+      <form
+        [formGroup]="loginForm"
+        #formDir="ngForm"
+        (submit)="submit()"
+        class="login-form"
+      >
+        <div class="form-field">
+          <label for="email">Email</label>
           <input
+            id="email"
             type="email"
-            class="border w-full border-gray-400"
             formControlName="email"
+            placeholder="voce@exemplo.com"
+            autocomplete="username"
             required
           />
           <small
-            class="text-red-500"
+            class="field-error"
             *ngIf="loginForm.get('email')!.invalid && formDir.submitted"
-            >Email é obrigatório!</small
+            >Informe um email válido.</small
           >
         </div>
-      </div>
-      <div class="flex items-baseline mt-5">
-        <label class="w-16 text-sm text-right mr-2" for="description"
-          >Senha</label
-        >
-        <div class="flex flex-col">
+
+        <div class="form-field">
+          <label for="password">Senha</label>
           <input
+            id="password"
             type="password"
-            class="border w-full border-gray-400"
             formControlName="password"
+            placeholder="Digite sua senha"
+            autocomplete="current-password"
             required
           />
           <small
-          class="text-red-500"
-          *ngIf="loginForm.get('password')!.invalid && formDir.submitted"
-          >Senha é obrigatória!</small
-        >
+            class="field-error"
+            *ngIf="loginForm.get('password')!.invalid && formDir.submitted"
+            >A senha é obrigatória.</small
+          >
         </div>
+
+        <button class="login-button" type="submit">
+          Entrar
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <p class="login-footnote">Acesso seguro para sua equipe.</p>
+    </div>
+  </section>
+
+  <aside class="brand-panel" aria-label="Gerência Chaveiro Sul">
+    <div class="brand-content">
+      <div class="brand-lockup">
+        <div class="brand-logo">
+          <img src="logo.ico" alt="" />
+        </div>
+        <span>GESTÃO SIMPLES. NEGÓCIO EM DIA.</span>
       </div>
-      <button class="btn-green py-1 text-lg mt-3">Login</button>
-    </form>
-  </div>
-</section>
+
+      <div class="brand-message">
+        <span class="brand-kicker">GERÊNCIA</span>
+        <h2>Chaveiro<br />Sul</h2>
+        <p>
+          Tudo o que você precisa para cuidar do seu negócio, em um só lugar.
+        </p>
+      </div>
+
+      <div class="brand-footer">
+        <span class="status-dot"></span>
+        <span>Seu negócio, sob controle.</span>
+      </div>
+    </div>
+  </aside>
+</main>

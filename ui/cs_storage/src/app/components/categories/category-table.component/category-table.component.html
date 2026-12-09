@@ -1,4 +1,5 @@
-<div class="w-full border card">
+<!-- Reuse the shared panel and table primitives while retaining this toolbar's layout. -->
+<div class="table-panel">
     <div
         class="px-1 py-1 flex flex-row text-gray-600 rounded-tl rounded-tr border-b justify-between items-center bg-white">
         <div>
@@ -18,8 +19,8 @@
     </div>
     <div class="relative overflow-x-auto">
 
-        <table class="table-fixed w-full text-sm text-left rtl:text-right">
-            <thead class="text-sm bg-gray-50  ">
+        <table class="data-table w-full rtl:text-right">
+            <thead class="data-table-head">
                 <!-- Table header -->
                 <tr class="border-b">
                     <th class="font-normal w-48 text-ellipsis text-neutral-600 p-2">Nome</th>
@@ -31,7 +32,7 @@
 
             <!-- Table body -->
             <tbody class="overflow-y-auto">
-                <tr *ngIf="loading" class="text-center text-gray-500 text-lg italic">
+                <tr *ngIf="loading" class="table-loading italic">
                     Carregando...
                 </tr>
                 <tr (click)="openModal('read', item.id)"

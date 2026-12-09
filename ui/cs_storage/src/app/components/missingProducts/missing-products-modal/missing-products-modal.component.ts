@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MissingProductService } from '../../../services/missing-product.service';
 import { MissingProduct } from '../../../../models/MissingProduct';
 import { ModalType } from '../../../../utils/modalType';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-missing-products-modal',
@@ -11,6 +12,8 @@ import { ModalType } from '../../../../utils/modalType';
   styleUrl: './missing-products-modal.component.css'
 })
 export class MissingProductsModalComponent {
+  private readonly destroyRef = inject(DestroyRef);
+
   show = false;
 
   missingProductForm!: FormGroup;
@@ -19,7 +22,10 @@ export class MissingProductsModalComponent {
   missingProduct!: MissingProduct;
 
   constructor(private missingProductService: MissingProductService) {
-    this.missingProductService.missingProductModalState$.subscribe((value) => {
+    // This state subject outlives the modal component, so bind the listener to its lifetime.
+    this.missingProductService.missingProductModalState$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((value) => {
       this.show = value;
     })
 

@@ -1,7 +1,7 @@
-import { DebtService } from './../../services/debt.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
 import { CashRegisterService } from '../../services/cash-register.service';
 import { DayAndMonthData } from '../../../models/ValueObjects/DayAndMonthData';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-header',
@@ -10,20 +10,21 @@ import { DayAndMonthData } from '../../../models/ValueObjects/DayAndMonthData';
   styleUrl: './header.component.css'
 })
 export class HeaderComponent {
+  private readonly destroyRef = inject(DestroyRef);
+
   cashRegisterValues!: DayAndMonthData;
   debtValues!: DayAndMonthData;
 
 
-  constructor(private cashRegisterService: CashRegisterService, private debtService: DebtService) {
+  constructor(private cashRegisterService: CashRegisterService) {
     this.cashRegisterService.triggerUpdate();
-    this.cashRegisterService.refreshList$.subscribe(() => {
+    // Header refreshes are driven by a long-lived service stream.
+    this.cashRegisterService.refreshList$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
       this.fetchData();
     })
 
-    // this.debtService.triggerUpdate();
-    // this.debtService.refreshList$.subscribe(() => {
-    //   this.fetchData();
-    // })
   }
 
 
@@ -31,7 +32,5 @@ export class HeaderComponent {
     this.cashRegisterService.getDayAndMonthValueData()
       .subscribe((res) => this.cashRegisterValues = res)
 
-    // this.debtService.getDayAndMonthValueData()
-    //   .subscribe((res) => this.debtValues = res)
   }
 }

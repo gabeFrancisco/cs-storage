@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { faCashRegister, faDollarSign, faShoppingBasket, faWrench, IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import { CashRegisterService } from '../../services/cash-register.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 interface CardItem {
   icon: IconDefinition,
@@ -19,13 +20,18 @@ interface CardItem {
 })
 
 export class DashCards implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
+
   constructor(private cashRegisterService: CashRegisterService) { }
 
   ngOnInit(): void {
     this.cashRegisterService.triggerUpdate();
-    this.cashRegisterService.refreshList$.subscribe(() => {
-      this.fetchData()
-    })
+    // Stop listening to service refreshes after the dashboard widget is removed.
+    this.cashRegisterService.refreshList$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.fetchData()
+      })
   }
 
   private fetchData() {
@@ -43,7 +49,7 @@ export class DashCards implements OnInit {
       icon: this.faDollar,
       name: "Caixa de Hoje",
       data: 0,
-      class: "bg-emerald-500 shadow-md rounded-sm border border-emerald-600 shadow-emerald-300",
+      class: "bg-emerald-500 shadow-md rounded-sm shadow-emerald-300",
       isCash: true,
       isFixed: true
     },
@@ -51,7 +57,7 @@ export class DashCards implements OnInit {
       icon: this.faDebts,
       name: "Débitos do Mês",
       data: 712,
-      class: "bg-blue-500 shadow-md rounded-sm border border-blue-600 shadow-blue-300",
+      class: "bg-blue-500 shadow-md rounded-sm shadow-blue-300",
       isCash: true,
       isFixed: true
     },
@@ -59,7 +65,7 @@ export class DashCards implements OnInit {
       icon: this.faProducts,
       name: "Produtos faltantes",
       data: 3,
-      class: "bg-orange-400 shadow-md rounded-sm border border-orange-500 shadow-orange-300",
+      class: "bg-orange-400 shadow-md rounded-sm shadow-orange-300",
       isCash: false,
       isFixed: false
     },
@@ -67,7 +73,7 @@ export class DashCards implements OnInit {
       icon: this.faWrench,
       name: "O.S. Ativas",
       data: 2,
-      class: "bg-indigo-500 shadow-md rounded-sm border border-indigo-600 shadow-indigo-300",
+      class: "bg-indigo-500 shadow-md rounded-sm shadow-indigo-300",
       isCash: false,
       isFixed: false
     }

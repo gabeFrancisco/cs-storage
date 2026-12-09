@@ -1,4 +1,5 @@
-<div class="w-full border card">
+<!-- Reuse the shared panel and table primitives while retaining the existing palette. -->
+<div class="table-panel">
   <div
     class="px-2 py-1 font-bold flex flex-row text-gray-600 rounded-tl rounded-tr border-b justify-between items-center bg-white">
     <span class="font-bold">Débitos de clientes</span>
@@ -13,8 +14,8 @@
   </div>
   <div class="relative overflow-x-auto">
     <div style="max-height: 50dvh">
-      <table class="table-fixed w-full text-sm text-left rtl:text-right">
-        <thead class="text-sm bg-gray-50  ">
+      <table class="data-table w-full rtl:text-right">
+        <thead class="data-table-head">
           <!-- Table header -->
           <tr class="border-b">
             <th class="font-normal text-neutral-600 p-2">Data</th>
@@ -28,7 +29,7 @@
 
         <!-- Table body -->
         <tbody>
-          <tr *ngIf="loading" class="text-center text-gray-500 text-lg italic">
+          <tr *ngIf="loading" class="table-loading italic">
             Carregando...
           </tr>
           <tr (click)="openDebtModal('read', item.id!)" class="items-center bg-white hover:bg-blue-200 cursor-pointer"
@@ -47,9 +48,10 @@
               {{ item.paid_date | date : "dd/MM/yyyy" }}
             </td>
             <td class="font-normal text-center border-l">
-              <button title="Atualizar" (click)="openDebtModal('update', item.id!)" class="btn-primary text-lg mr-1">
+              <!-- Stop row-click navigation so the button performs only its own action. -->
+              <button title="Atualizar" (click)="openDebtModal('update', item.id!); $event.stopPropagation()" class="btn-primary text-lg mr-1">
                 <fa-icon class="text-sm" [icon]="faPen"></fa-icon></button>
-              <button type="button" (click)="deleteDebt(item.id!)" title="Remover" class="btn-red text-lg mr-1">
+              <button type="button" (click)="deleteDebt(item.id!); $event.stopPropagation()" title="Remover" class="btn-red text-lg mr-1">
                 <fa-icon class="text-sm" [icon]="faX"></fa-icon>
               </button>
             </td>

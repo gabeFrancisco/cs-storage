@@ -1,4 +1,5 @@
-<div class="w-full border card">
+<!-- Reuse the shared panel and table primitives while preserving this table's custom colors. -->
+<div class="table-panel">
   <div
     class="px-2 py-1 font-bold flex flex-row text-gray-600 border-b rounded-tl rounded-tr justify-between items-center bg-white">
     <span class="font-bold">Ordens de Serviço</span>
@@ -17,8 +18,8 @@
   </div>
   <div class="relative overflow-x-auto">
     <div style="max-height: 80dvh">
-      <table class="table-fixed w-full text-sm text-left rtl:text-right ">
-        <thead class="text-sm bg-gray-50  ">
+      <table class="data-table w-full rtl:text-right">
+        <thead class="data-table-head">
           <!-- Table header -->
           <tr class="border-b">
             <th class="font-normal text-neutral-600 p-2">Criação</th>
@@ -34,7 +35,7 @@
 
         <!-- Table body -->
         <tbody>
-          <tr *ngIf="loading" class="text-center text-gray-500 text-lg italic">
+          <tr *ngIf="loading" class="table-loading italic">
             Carregando...
           </tr>
           <tr class="items-center border-b bg-white hover:bg-blue-200 cursor-pointer" *ngFor="let item of serviceOrders"

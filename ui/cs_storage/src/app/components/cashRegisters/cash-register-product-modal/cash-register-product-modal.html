@@ -10,8 +10,9 @@
     </div>
 
     <div class="overflow-y-auto border relative max-h-[45dvh]">
-        <table class="table-fixed text-sm text-left rtl:text-right ">
-            <thead class="text-sm bg-gray-50  border-b shadow-sm ">
+        <!-- Share table typography while keeping this modal's original intrinsic width. -->
+        <table class="data-table rtl:text-right">
+        <thead class="data-table-head border-b shadow-sm">
                 <!-- Table header -->
                 <tr class="border-b">
                     <th class="font-normal border-r w-20 p-2">Código</th>
@@ -22,7 +23,7 @@
 
             <!-- Table body -->
             <tbody class="overflow-y-auto">
-                <tr *ngIf="loading" class="text-center text-gray-500 text-lg">
+                <tr *ngIf="loading" class="table-loading">
                     Carregando...
                 </tr>
                 <tr (click)="selectProduct(item.id!)" class="items-center bg-white hover:bg-blue-200 cursor-pointer"
