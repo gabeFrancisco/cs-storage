@@ -71,27 +71,27 @@ tbody {
   }
 
   .btn {
-    @apply px-2 text-sm rounded-sm text-gray-700 border border-gray-300 bg-white hover:bg-indigo-100;
+    @apply px-2 text-sm rounded-[0.55rem] text-gray-700 border border-gray-300 bg-white hover:bg-indigo-100;
   }
 
   .btn-primary {
-    @apply px-2 text-sm text-white rounded-sm bg-blue-500 hover:bg-blue-600;
+    @apply px-2 text-sm text-white rounded-[0.55rem] bg-blue-500 hover:bg-blue-600;
   }
 
   .btn-green {
-    @apply px-2 text-sm text-white rounded-sm bg-emerald-500 hover:bg-emerald-600;
+    @apply px-2 text-sm text-white rounded-[0.55rem] bg-emerald-500 hover:bg-emerald-600;
   }
 
   .btn-yellow {
-    @apply px-2 text-sm text-white rounded-sm bg-yellow-500 hover:bg-yellow-600;
+    @apply px-2 text-sm text-white rounded-[0.55rem] bg-yellow-500 hover:bg-yellow-600;
   }
 
   .btn-red {
-    @apply px-2 text-sm text-white rounded-sm bg-red-500 hover:bg-red-600;
+    @apply px-2 text-sm text-white rounded-[0.55rem] bg-red-500 hover:bg-red-600;
   }
 
   .btn-orange {
-    @apply px-2 text-sm text-white rounded-sm bg-orange-500 hover:bg-orange-600;
+    @apply px-2 text-sm text-white rounded-[0.55rem] bg-orange-500 hover:bg-orange-600;
   }
 
   .btn-primary-i {
@@ -110,12 +110,19 @@ tbody {
     @apply px-2 text-xl text-red-500 hover:bg-red-500 hover:text-white rounded-sm;
   }
 
-  .txt-input {
-    @apply w-full px-1 py-0.5 transition-all bg-white border border-slate-300 rounded-sm;
+  .form-input {
+    @apply rounded-md outline-none bg-white text-slate-800;
+    border: 1px solid #d1d5db;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .form-input:focus {
+    border-color: #bfdbfe;
+    box-shadow: 0 0 0 4px rgb(59 130 246 / 12%);
   }
 
   .txt-label {
-    @apply absolute z-10 px-1 ml-3 -mt-2 text-sm transition-all bg-white rounded;
+    @apply absolute z-10 px-1 ml-3 -mt-2 text-sm text-slate-500 transition-all bg-white rounded;
   }
 
   .data-blue {
@@ -139,10 +146,201 @@ tbody {
   }
 
   .form-label {
-    @apply absolute z-10 px-1 ml-3 -mt-2 text-sm bg-gray-50 rounded;
+    @apply absolute z-10 px-1 ml-3 -mt-2 text-sm text-slate-500 bg-gray-50 rounded;
   }
 
   .form-btn {
     @apply w-full mt-2 py-2 px-4;
+  }
+
+  .login-page {
+    @apply grid min-h-screen bg-slate-50;
+    grid-template-columns: minmax(360px, 1fr) 2fr;
+  }
+
+  .login-panel {
+    @apply flex items-center justify-center py-12;
+    padding-inline: clamp(2rem, 5vw, 5.5rem);
+  }
+
+  .login-content {
+    @apply w-full;
+    max-width: 390px;
+  }
+
+  .mobile-brand {
+    @apply hidden;
+  }
+
+  .login-heading {
+    @apply mb-10;
+  }
+
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.16em] text-blue-600;
+  }
+
+  .login-heading h1 {
+    @apply mt-3 mb-2 text-slate-900 font-bold tracking-tight leading-[1.15];
+    margin-inline: 0;
+    font-size: clamp(2rem, 3vw, 2.45rem);
+  }
+
+  .login-heading p {
+    @apply m-0 text-slate-500 text-[0.95rem];
+  }
+
+  .login-form {
+    @apply flex flex-col gap-[1.35rem];
+  }
+
+  .form-field {
+    @apply flex flex-col gap-[0.55rem];
+  }
+
+  .form-field label {
+    @apply text-[0.84rem] font-semibold text-slate-700;
+  }
+
+  .form-field input {
+    @apply w-full min-h-[2.4rem] px-3 py-1;
+  }
+
+  .form-field input::placeholder {
+    @apply text-slate-400;
+  }
+
+  .field-error {
+    @apply text-[0.76rem] text-red-600;
+  }
+
+  .login-button {
+    @apply flex min-h-[2.75rem] items-center justify-between mt-[0.35rem] px-[1.1rem] border-0 rounded-[0.65rem] text-white cursor-pointer text-[0.92rem] font-semibold bg-blue-600;
+    box-shadow: 0 8px 18px rgb(37 99 235 / 20%);
+    transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  .login-button span {
+    @apply text-[1.25rem] font-normal;
+    transition: transform 160ms ease;
+  }
+
+  .login-button:hover {
+    @apply -translate-y-px bg-blue-700;
+    box-shadow: 0 10px 22px rgb(37 99 235 / 27%);
+  }
+
+  .login-button:hover span {
+    @apply translate-x-[3px];
+  }
+
+  .login-button:focus-visible {
+    outline: 3px solid rgb(37 99 235 / 35%);
+    outline-offset: 3px;
+  }
+
+  .login-footnote {
+    @apply mt-9 mx-0 mb-0 text-[0.78rem] text-slate-400 text-center;
+  }
+
+  .brand-panel {
+    @apply relative flex min-h-screen overflow-hidden items-center text-white;
+    padding: clamp(3rem, 8vw, 8rem);
+    background:
+      radial-gradient(ellipse at 82% 18%, rgb(56 124 246 / 25%), transparent 34%),
+      linear-gradient(145deg, #102347 0%, #0b1730 55%, #101e3b 100%);
+  }
+
+  .brand-content {
+    @apply relative z-[1] flex w-full flex-col justify-between;
+    min-height: min(660px, calc(100vh - 6rem));
+  }
+
+  .brand-lockup {
+    @apply flex items-center gap-4 text-slate-300 text-[0.68rem] font-semibold;
+    letter-spacing: 0.13em;
+  }
+
+  .brand-logo {
+    @apply grid w-14 h-14 flex-none place-items-center border border-white/15 rounded-2xl bg-white/10;
+    box-shadow: 0 12px 30px rgb(0 0 0 / 14%);
+  }
+
+  .brand-logo img {
+    @apply w-[2.2rem] h-[2.2rem] rounded-[0.45rem] object-cover;
+  }
+
+  .brand-message {
+    @apply max-w-[630px] py-16 px-0;
+  }
+
+  .brand-kicker {
+    @apply text-blue-300 text-[0.78rem] font-bold;
+    letter-spacing: 0.24em;
+  }
+
+  .brand-message h2 {
+    @apply mx-0 mt-[1.2rem] mb-[1.4rem] text-white font-bold leading-[0.9];
+    font-size: clamp(4.5rem, 9.5vw, 8.5rem);
+    letter-spacing: -0.075em;
+  }
+
+  .brand-message p {
+    @apply max-w-[410px] m-0 text-slate-300 leading-[1.8];
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+  }
+
+  .brand-footer {
+    @apply flex items-center gap-[0.65rem] text-slate-400 text-[0.8rem];
+  }
+
+  .status-dot {
+    @apply w-[0.45rem] h-[0.45rem] rounded-full bg-emerald-300;
+    box-shadow: 0 0 0 4px rgb(88 214 165 / 12%);
+  }
+}
+
+@media (max-width: 900px) {
+  .login-panel {
+    padding: 2.5rem;
+  }
+
+  .brand-panel {
+    padding: 3.5rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .login-panel {
+    @apply min-h-screen px-6 py-10;
+  }
+
+  .login-content {
+    max-width: 420px;
+  }
+
+  .mobile-brand {
+    @apply inline-flex items-center gap-[0.65rem] mb-14 text-slate-900 text-[0.95rem] font-bold no-underline;
+  }
+
+  .mobile-brand img {
+    @apply w-8 h-8 rounded-[0.45rem];
+  }
+
+  .brand-panel {
+    @apply hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .form-field input,
+  .login-button,
+  .login-button span {
+    transition: none;
   }
 }

@@ -19,8 +19,11 @@
     "@angular/router": "^19.2.0",
     "@fortawesome/angular-fontawesome": "^1.0.0",
     "@fortawesome/free-solid-svg-icons": "^7.2.0",
+    "@types/jest": "^30.0.0",
+    "jest": "^30.5.2",
     "ng-click-outside2": "^17.0.0",
     "rxjs": "~7.8.0",
+    "ts-jest": "^29.4.15",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
   },

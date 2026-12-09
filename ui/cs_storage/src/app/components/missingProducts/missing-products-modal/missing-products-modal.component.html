@@ -6,7 +6,7 @@
     <div class="flex items-baseline">
       <label class="w-16 text-sm text-right mr-2" for="name">Produto*</label>
       <div class="flex flex-col">
-        <input type="text" class="border w-full border-gray-400" formControlName="name" required />
+        <input type="text" class="w-full form-input" formControlName="name" required />
         <small class="text-red-500" *ngIf="
       missingProductForm.get('name')!.invalid && formDir.submitted
               ">Produto é obrigatório!</small>
@@ -15,7 +15,7 @@
     <div class="flex items-baseline">
       <label class="text-sm w-16 text-right mr-2" for="needed_day">Previsão*</label>
       <div class="flex flex-col">
-        <input type="date" formControlName="needed_day" class="border border-gray-400 my-1" required />
+        <input type="date" formControlName="needed_day" class="my-1 form-input" required />
         <small class="text-red-500" *ngIf="
               missingProductForm.get('name')!.invalid && formDir.submitted
               ">Previsão é obrigatória!</small>
@@ -28,7 +28,7 @@
               <input
               type="date"
               formControlName="created_at"
-              class="h-6 border my-1 border-gray-400"
+              class="h-6 my-1 form-input"
               required
               />
             </div>
@@ -36,19 +36,19 @@
     <div class="flex items-baseline">
       <label class="text-sm w-16 text-right mr-2" for="customer_name">Cliente</label>
       <div class="flex flex-col">
-        <input type="text" formControlName="customer_name" class="border border-gray-400 my-1" />
+        <input type="text" formControlName="customer_name" class="my-1 form-input" />
       </div>
     </div>
     <div class="flex items-baseline">
       <label class="text-sm w-16 text-right mr-2" for="customer_phone">Telefone</label>
       <div class="flex flex-col">
-        <input type="text" formControlName="customer_phone" class="border border-gray-400 my-1" />
+        <input type="text" formControlName="customer_phone" class="my-1 form-input" />
       </div>
     </div>
     <div class="flex items-baseline">
       <label class="text-sm w-16 text-right mr-2" for="image_url">Imagem</label>
       <div class="flex flex-col">
-        <input type="text" formControlName="image_url" class="border border-gray-400 my-1" readonly />
+        <input type="text" formControlName="image_url" class="my-1 form-input" readonly />
       </div>
       <button type="button" class="ml-1 btn-primary">Selecionar</button>
     </div>

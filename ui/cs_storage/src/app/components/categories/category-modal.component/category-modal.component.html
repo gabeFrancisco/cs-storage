@@ -5,7 +5,7 @@
         <div class="flex items-baseline">
             <label class="w-16 text-sm text-right mr-2" for="name">Nome</label>
             <div class="flex flex-col">
-                <input [readonly]="readOnly" type="text" class="border w-full border-gray-400" formControlName="name"
+                <input [readonly]="readOnly" type="text" class="w-full form-input" formControlName="name"
                     required />
                 <small class="text-red-500" *ngIf="categoryForm.get('name')!.invalid && formDir">Nome é
                     obrigatório!</small>
@@ -14,14 +14,14 @@
         <div class="flex items-baseline">
             <label class="w-16 text-sm text-right mr-2" for="description">Descrição</label>
             <div class="flex flex-col">
-                <input [readonly]="readOnly" type="text" class="border w-full border-gray-400"
+                <input [readonly]="readOnly" type="text" class="w-full form-input"
                     formControlName="description" required />
             </div>
         </div>
         <div class="flex items-baseline">
             <label class="w-16 text-sm text-right mr-2" for="color">Cor</label>
             <div class="flex flex-col w-12 rounded">
-                <input [disabled]="readOnly" type="color" class="border border-gray-400 rounded" value="#777"
+                <input [disabled]="readOnly" type="color" class="form-input h-8 w-12 p-0" value="#777"
                     formControlName="color" />
             </div>
         </div>

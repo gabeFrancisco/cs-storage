@@ -4,7 +4,7 @@
 		<div class="flex items-baseline">
 			<label class="w-20 text-sm text-right mr-2" for="name">Nome</label>
 			<div class="flex flex-col">
-				<input type="text" class="border w-full border-gray-400" formControlName="name" required />
+				<input type="text" class="w-full form-input" formControlName="name" required />
 				<small class="text-red-500" *ngIf="productForm.get('name')!.invalid && formDir.submitted">Nome é
 					obrigatório!</small>
 			</div>
@@ -12,13 +12,13 @@
 		<div class="flex items-baseline">
 			<label class="w-20 text-sm text-right mr-2" for="description">Descrição</label>
 			<div class="flex flex-col">
-				<textarea class="border w-full border-gray-400" formControlName="description" required></textarea>
+				<textarea class="w-full form-input" formControlName="description" required></textarea>
 			</div>
 		</div>
 		<div class="flex items-baseline">
 			<label class="w-20 text-sm text-right mr-2" for="category_id">Categoria</label>
 			<div class="flex flex-col">
-				<select class="border border-gray-400 bg-white" formControlName="category_id" required>
+				<select class="form-input bg-white" formControlName="category_id" required>
 					<option *ngFor="let category of categories" [value]="category.id">{{ category.name }}</option>
 				</select>
 				<small class="text-red-500" *ngIf="productForm.get('category_id')!.invalid && formDir.submitted">Nome é
@@ -29,7 +29,7 @@
 		<div class="flex items-baseline">
 			<label class="w-20 text-sm text-right mr-2" for="quantity">Quantidade</label>
 			<div class="flex flex-col">
-				<input type="number" class="border w-full border-gray-400" formControlName="quantity" required />
+				<input type="number" class="w-full form-input" formControlName="quantity" required />
 				<small class="text-red-500" *ngIf="productForm.get('quantity')!.invalid && formDir.submitted">Quantidade
 					é
 					obrigatório!</small>
@@ -38,14 +38,14 @@
 		<div class="flex items-baseline">
 			<label class="w-20 text-sm text-right mr-2" for="price">Preço</label>
 			<div class="flex flex-col">
-				<input type="number" class="border w-full border-gray-400" formControlName="price" required />
+				<input type="number" class="w-full form-input" formControlName="price" required />
 				<small class="text-red-500" *ngIf="productForm.get('price')!.invalid && formDir.submitted">Quantidade é
 					obrigatório!</small>
 			</div>
 		</div>
 		<div class="flex items-baseline">
 			<label class="text-sm w-20 text-right mr-2" for="product_type">Tipo</label>
-			<select class="bg-white border my-1 border-gray-400" formControlName="product_type">
+			<select class="form-input bg-white my-1" formControlName="product_type">
 				<option [ngValue]="0">Produto</option>
 				<option [ngValue]="1">Serviço</option>
 			</select>

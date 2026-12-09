@@ -12,7 +12,7 @@
       <div class="flex items-baseline w-full">
         <label class="w-24 text-sm text-right mr-2" for="title">Título*</label>
         <div class="flex flex-col w-full">
-          <input type="text" class="border w-full border-gray-400" formControlName="title" required
+          <input type="text" class="w-full form-input" formControlName="title" required
             [readOnly]="!edit" />
           <small class="text-red-500" *ngIf="serviceOrderForm.get('title')!.invalid && formDir.submitted">Título é
             obrigatório!</small>
@@ -21,7 +21,7 @@
       <div class="flex items-baseline">
         <label class="w-24 text-sm text-right mr-2" for="description">Descrição*</label>
         <div class="flex flex-col w-full">
-          <textarea type="text" class="border w-full border-gray-400" formControlName="description" rows="5" required
+          <textarea type="text" class="w-full form-input" formControlName="description" rows="5" required
             [readOnly]="!edit"></textarea>
           <small class="text-red-500" *ngIf="
               serviceOrderForm.get('description')!.invalid && formDir.submitted
@@ -31,7 +31,7 @@
       <div class="flex items-baseline w">
         <label class="text-sm w-24 text-right mr-2" for="priority">Prioridade</label>
         <div class="flex flex-col w-full">
-          <select class="border border-gray-400 bg-white my-3" formControlName="priority" [attr.disabled]="null"
+          <select class="form-input bg-white my-3" formControlName="priority" [attr.disabled]="null"
             [ngClass]="{
               'bg-indigo-200': serviceOrderForm.get('priority')!.value === 0,
               'bg-gray-200': serviceOrderForm.get('priority')!.value === 1,
@@ -49,7 +49,7 @@
       <div class="flex items-baseline w">
         <label class="text-sm w-24 text-right mr-2" for="service_date">Data*</label>
         <div class="flex flex-col w-full">
-          <input type="date" formControlName="service_date" class="border border-gray-400 my-1" required
+          <input type="date" formControlName="service_date" class="my-1 form-input" required
             [readOnly]="!edit" />
           <small class="text-red-500" *ngIf="
               serviceOrderForm.get('service_date')!.invalid && formDir.submitted
@@ -59,7 +59,7 @@
       <div class="flex items-baseline w-full pb-5">
         <label class="w-24 text-sm text-right mr-2" for="value">Valor</label>
         <div class="flex flex-col w-full">
-          <input type="number" class="border w-full border-gray-400" formControlName="value" required
+          <input type="number" class="w-full form-input" formControlName="value" required
             [readOnly]="!edit" />
         </div>
       </div>
@@ -68,7 +68,7 @@
       <div class="flex items-baseline">
         <label class="text-sm w-24 text-right mr-2" for="customer_name">Nome</label>
         <div class="flex flex-col w-full">
-          <input type="text" formControlName="customer_name" class="border border-gray-400 my-1" [readOnly]="!edit" />
+          <input type="text" formControlName="customer_name" class="my-1 form-input" [readOnly]="!edit" />
           <small class="text-red-500" *ngIf="
               serviceOrderForm.get('customer_name')!.invalid &&
               formDir.submitted
@@ -78,7 +78,7 @@
       <div class="flex items-baseline pb-5">
         <label class="text-sm w-24 text-right mr-2" for="customer_phone">Telefone</label>
         <div class="flex flex-col w-full">
-          <input type="text" formControlName="customer_phone" class="border border-gray-400 my-1" [readOnly]="!edit" />
+          <input type="text" formControlName="customer_phone" class="my-1 form-input" [readOnly]="!edit" />
           <small class="text-red-500" *ngIf="
               serviceOrderForm.get('customer_phone')!.invalid &&
               formDir.submitted
@@ -97,7 +97,7 @@
         <div class="flex items-baseline">
           <label class="text-sm w-24 text-right mr-2" for="road">Rua</label>
           <div class="flex flex-col w-full">
-            <input type="text" formControlName="road" class="border border-gray-400 my-1" [readOnly]="!edit" />
+            <input type="text" formControlName="road" class="my-1 form-input" [readOnly]="!edit" />
             <small class="text-red-500" *ngIf="serviceOrderForm.get('road')!.invalid && formDir.submitted">Rua é
               obrigatório!</small>
           </div>
@@ -107,7 +107,7 @@
           <div class="flex items-baseline justify-start mr-2">
             <label class="text-sm w-20 text-right mr-2" for="number">Número</label>
             <div class="flex flex-col justify-stretch w-1/3">
-              <input type="text" formControlName="number" class="border border-gray-400 my-1" [readOnly]="!edit" />
+              <input type="text" formControlName="number" class="my-1 form-input" [readOnly]="!edit" />
               <small class="text-red-500" *ngIf="
                   serviceOrderForm.get('number')!.invalid && formDir.submitted
                 ">Número é obrigatório!</small>
@@ -116,7 +116,7 @@
           <div class="flex items-baseline justify-stretch">
             <label class="text-sm w-20 text-right mr-5" for="complement">Complemento</label>
             <div class="flex flex-col w-1/4">
-              <input type="text" formControlName="complement" class="border border-gray-400 my-1" [readOnly]="!edit" />
+              <input type="text" formControlName="complement" class="my-1 form-input" [readOnly]="!edit" />
               <small class="text-red-500" *ngIf="
                   serviceOrderForm.get('complement')!.invalid &&
                   formDir.submitted
@@ -128,7 +128,7 @@
         <div class="flex items-baseline">
           <label class="text-sm w-24 text-right mr-2" for="neighborhood">Bairro</label>
           <div class="flex flex-col w-full">
-            <input type="text" formControlName="neighborhood" class="border border-gray-400 my-1" [readOnly]="!edit" />
+            <input type="text" formControlName="neighborhood" class="my-1 form-input" [readOnly]="!edit" />
             <small class="text-red-500" *ngIf="
                 serviceOrderForm.get('neighborhood')!.invalid &&
                 formDir.submitted
@@ -138,13 +138,13 @@
         <div class="flex items-baseline">
           <label class="text-sm w-24 text-right mr-2" for="city">Cidade</label>
           <div class="flex flex-col w-full">
-            <input type="text" formControlName="city" class="border border-gray-400 my-1" [readOnly]="!edit" />
+            <input type="text" formControlName="city" class="my-1 form-input" [readOnly]="!edit" />
           </div>
         </div>
         <div class="flex items-baseline">
           <label class="text-sm w-24 text-right mr-2" for="state">Estado</label>
           <div class="flex flex-col w-full">
-            <input type="text" formControlName="state" class="border border-gray-400 my-1" [readOnly]="!edit" />
+            <input type="text" formControlName="state" class="my-1 form-input" [readOnly]="!edit" />
           </div>
         </div>
       </div>
